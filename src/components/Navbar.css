@@ -1,0 +1,255 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 0;
+    background-color: transparent;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.navbar.scrolled {
+    background-color: var(--primary-color);
+    padding: 1rem 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 10;
+}
+
+.navbar-logo-img {
+    height: 45px;
+    width: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--secondary-color);
+    transition: var(--transition);
+}
+
+.logo:hover .navbar-logo-img {
+    transform: rotate(5deg) scale(1.05);
+}
+
+.logo h2 {
+    font-size: 2rem;
+    margin: 0;
+    color: var(--secondary-color);
+    line-height: 1;
+}
+
+.logo span {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.navbar.scrolled .logo span {
+    color: #fff;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    position: relative;
+    color: #ffffff;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.cart-icon svg {
+    transition: var(--transition);
+}
+
+.cart-icon:hover svg {
+    color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mobile-toggle {
+    display: none;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.navbar.scrolled .mobile-toggle {
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--primary-color);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        z-index: 5;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: none;
+    }
+
+    .nav-links.active li {
+        animation: slideInNav 0.4s ease forwards;
+    }
+
+    .nav-links.active li:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .nav-links.active li:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .nav-links.active li:nth-child(3) {
+        animation-delay: 0.2s;
+    }
+
+    .nav-links.active li:nth-child(4) {
+        animation-delay: 0.25s;
+    }
+
+    .nav-links.active li:nth-child(5) {
+        animation-delay: 0.3s;
+    }
+
+    @keyframes slideInNav {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 1.2rem 0;
+        color: #fff;
+        width: 100%;
+        font-size: 1.3rem;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: var(--secondary-color);
+    }
+
+    .mobile-toggle {
+        display: block;
+        margin-left: auto;
+        margin-right: 1.5rem;
+    }
+
+    .logo h2 {
+        font-size: 1.5rem;
+    }
+
+    .logo span {
+        font-size: 1.3rem;
+    }
+
+    .navbar-logo-img {
+        height: 35px;
+        width: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h2 {
+        font-size: 1.3rem;
+    }
+
+    .logo span {
+        font-size: 1.1rem;
+    }
+
+    .navbar-logo-img {
+        height: 32px;
+        width: 32px;
+    }
+
+    .cart-count {
+        height: 18px;
+        width: 18px;
+        font-size: 0.7rem;
+    }
+}
